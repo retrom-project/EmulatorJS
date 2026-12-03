@@ -1,0 +1,20 @@
+name: Retrom frontend quality
+on:
+  pull_request:
+    branches: [retrom/4.2.3]
+  push:
+    branches: [retrom/4.2.3, 'feat/**', 'fix/**', 'build/**']
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.repository == 'retrom-project/EmulatorJS'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test

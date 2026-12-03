@@ -42,3 +42,65 @@ test('unsupported future core interfaces fail the version check', async () => {
         localization: value => value, startGameError() {}
     }, {minimumEJSVersion: '9.0.0'})`, context), /Core requires/);
 });
+
+
+test('cartridge archives for the wide Mega Drive core are not converted to CD cues', async () => {
+    const context = await frontend();
+    context.File = class File {};
+    context.emulator = {
+        config: {gameUrl: 'sample.zip'}, debug: true, extensions: ['smd', 'cue', 'm3u'],
+        getCore: family => family ? 'segaMD' : 'genesis_plus_gx_wide',
+        localization: value => value, textElem: {}, getBaseFileName: () => 'sample.zip',
+        downloadFile: async () => ({data: new Uint8Array(), headers: {}}), toData: () => false,
+        checkCompression: async (bytes, message, file) => file('sample.smd', Uint8Array.of(1)),
+        gameManager: {FS: {writeFile() {}}, createCueFile: () => 'incorrect.cue'},
+        saveInBrowserSupported: () => false
+    };
+    await vm.runInContext('EmulatorJS.prototype.downloadRom.call(emulator)', context);
+    assert.equal(context.emulator.fileName, 'sample.smd');
+});
+
+
+test('a deferred range core keeps its complete archive at the native content path', async () => {
+    const context = await frontend();
+    context.File = class File {};
+    let extracted = false;
+    const files = new Map();
+    context.emulator = {
+        config: {gameUrl: 'game.zip'}, debug: true, extensions: ['zip'],
+        downloadType: {rom: {dontExtractIfCore: ['supermodel']}},
+        getCore: family => family ? 'model3' : 'supermodel',
+        localization: value => value, textElem: {}, getBaseFileName: () => 'game.zip',
+        downloadFile: async () => ({data: Uint8Array.of(1, 2, 3), headers: {}}), toData: () => false,
+        checkCompression: async (bytes, message, file) => {extracted = true; file('rom.bin', bytes);},
+        gameManager: {FS: {writeFile: (path, bytes) => files.set(path, Array.from(bytes))}},
+        saveInBrowserSupported: () => false
+    };
+    await vm.runInContext('EmulatorJS.prototype.downloadRom.call(emulator)', context);
+    assert.equal(extracted, false);
+    assert.equal(context.emulator.fileName, 'game.zip');
+    assert.deepEqual(files.get('game.zip'), [1, 2, 3]);
+});
+
+
+test('migrated controller port settings reach the core while legacy cores need no port API', async () => {
+    const context = await frontend();
+    const selected = [];
+    const makeModule = supported => ({FS: {}, callbacks: {},
+        _ejs_set_controller_port_device: supported ? () => {} : undefined,
+        _ejs_get_controller_port_info: supported ? () => {} : undefined,
+        cwrap: name => name === 'ejs_set_controller_port_device' ? (...args) => selected.push(args)
+            : name === 'ejs_get_controller_port_info' ? () => '0:1:Joypad Auto' : () => {}});
+    context.native = makeModule(true);
+    context.emulator = {on() {}};
+    vm.runInContext(`for (const name of ['writeFile', 'writeConfigFile', 'initShaders']) {
+        EJS_GameManager.prototype[name] = () => {};
+    }`, context);
+    const manager = vm.runInContext('new EJS_GameManager(native, emulator)', context);
+    assert.equal(manager.getControllerPortInfo(), '0:1:Joypad Auto');
+    context.settings = {gameManager: manager, allSettings: {}};
+    vm.runInContext("EmulatorJS.prototype.handleSpecialOptions.call(settings, 'controller-port-device-p2', '513')", context);
+    assert.deepEqual(selected, [[1, 513]]);
+    context.native = makeModule(false);
+    assert.equal(vm.runInContext('new EJS_GameManager(native, emulator).getControllerPortInfo()', context), '');
+});
