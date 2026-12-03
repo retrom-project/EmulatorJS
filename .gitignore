@@ -1,5 +1,6 @@
 node_modules/
 package-lock.json
+!package-lock.json
 yarn.lock
 roms/
 data/emulator.min.js
@@ -13,3 +14,4 @@ data/cores/*
 .vscode/*
 *.tgz
 dist/
+.cache/

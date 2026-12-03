@@ -9,7 +9,7 @@ class EmulatorJS {
             "gb": ["gambatte"],
             "coleco": ["gearcoleco"],
             "segaMS": ["smsplus", "genesis_plus_gx", "picodrive"],
-            "segaMD": ["genesis_plus_gx", "picodrive"],
+            "segaMD": ["genesis_plus_gx", "genesis_plus_gx_wide", "picodrive"],
             "segaGG": ["genesis_plus_gx"],
             "segaCD": ["genesis_plus_gx", "picodrive"],
             "sega32x": ["picodrive"],
@@ -26,7 +26,7 @@ class EmulatorJS {
             "3do": ["opera"],
             "psp": ["ppsspp"],
             "atari7800": ["prosystem"],
-            "snes": ["snes9x"],
+            "snes": ["snes9x", "bsnes"],
             "atari2600": ["stella2014"],
             "jaguar": ["virtualjaguar"],
             "segaSaturn": ["yabause"],
@@ -36,7 +36,10 @@ class EmulatorJS {
             "pet": ["vice_xpet"],
             "plus4": ["vice_xplus4"],
             "vic20": ["vice_xvic"],
-            "dos": ["dosbox_pure"]
+            "dos": ["dosbox_pure"],
+            "intv": ["freeintv"],
+            "3ds": ["azahar"],
+            "model3": ["supermodel"]
         };
         if (this.isSafari && this.isMobile) {
             rv.n64 = rv.n64.reverse();
@@ -44,11 +47,11 @@ class EmulatorJS {
         return rv;
     }
     requiresThreads(core) {
-        const requiresThreads = ["ppsspp", "dosbox_pure"];
+        const requiresThreads = ["ppsspp", "dosbox_pure", "azahar"];
         return requiresThreads.includes(core);
     }
     requiresWebGL2(core) {
-        const requiresWebGL2 = ["ppsspp"];
+        const requiresWebGL2 = ["ppsspp", "azahar", "supermodel"];
         return requiresWebGL2.includes(core);
     }
     getCore(generic) {
@@ -204,7 +207,6 @@ class EmulatorJS {
         this.extensions = [];
         this.initControlVars();
         this.debug = (window.EJS_DEBUG_XX === true);
-        if (this.debug || (window.location && ["localhost", "127.0.0.1"].includes(location.hostname))) this.checkForUpdates();
         this.netplayEnabled = (window.EJS_DEBUG_XX === true) && (window.EJS_EXPERIMENTAL_NETPLAY === true);
         this.config = config;
         this.config.buttonOpts = this.buildButtonOptions(this.config.buttonOpts);
@@ -504,7 +506,10 @@ class EmulatorJS {
         }, fileCbFunc);
     }
     checkCoreCompatibility(version) {
-        if (this.versionAsInt(version.minimumEJSVersion) > this.versionAsInt(this.ejs_version)) {
+        // These core interfaces are explicitly ported to the Retrom 4.2.3 frontend.
+        const migrated = ["bsnes", "genesis_plus_gx_wide", "freeintv", "azahar", "dosbox_pure", "supermodel", "ppsspp"];
+        const ported = migrated.includes(this.getCore()) && ["4.3.0", "4.3.0-pre"].includes(version.minimumEJSVersion);
+        if (!ported && this.versionAsInt(version.minimumEJSVersion) > this.versionAsInt(this.ejs_version)) {
             this.startGameError(this.localization("Outdated EmulatorJS version"));
             throw new Error("Core requires minimum EmulatorJS version of " + version.minimumEJSVersion);
         }
@@ -978,13 +983,20 @@ class EmulatorJS {
             this.startGameError(this.localization("Failed to start game"));
         });
     }
-    startGame() {
+    async startGame() {
         try {
             const args = [];
             if (this.debug) args.push("-v");
             args.push("/" + this.fileName);
             if (this.debug) console.log(args);
-            this.Module.callMain(args);
+            const contentIOAsyncify = this.Module.retromContentIOAsyncify?.();
+            if (contentIOAsyncify) this.Module.retromContentIOStartupPending = true;
+            try {
+                this.Module.callMain(args);
+                if (contentIOAsyncify?.currData) await contentIOAsyncify.whenDone();
+            } finally {
+                this.Module.retromContentIOStartupPending = false;
+            }
             if (typeof this.config.softLoad === "number" && this.config.softLoad > 0) {
                 this.resetTimeout = setTimeout(() => {
                     this.gameManager.restart();

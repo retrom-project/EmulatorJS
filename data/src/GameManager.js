@@ -5,7 +5,7 @@ class EJS_GameManager {
         this.FS = this.Module.FS;
         this.functions = {
             restart: this.Module.cwrap("system_restart", "", []),
-            saveStateInfo: this.Module.cwrap("save_state_info", "string", []),
+            saveStateInfo: typeof this.Module.EmulatorJSGetState === "function" ? null : this.Module.cwrap("save_state_info", "string", []),
             loadState: this.Module.cwrap("load_state", "number", ["string", "number"]),
             screenshot: this.Module.cwrap("cmd_take_screenshot", "", []),
             simulateInput: this.Module.cwrap("simulate_input", "null", ["number", "number", "number"]),
@@ -185,6 +185,9 @@ class EJS_GameManager {
         this.functions.restart();
     }
     getState() {
+        if (typeof this.Module.EmulatorJSGetState === "function") {
+            return this.Module.EmulatorJSGetState();
+        }
         const state = this.functions.saveStateInfo().split("|");
         if (state[2] !== "1") {
             console.error(state[0]);

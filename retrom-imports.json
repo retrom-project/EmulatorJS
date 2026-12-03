@@ -1,0 +1,715 @@
+{
+  "schemaVersion": 1,
+  "sourceProvider": {
+    "repository": "https://github.com/retrom-project/retrom-runtime",
+    "tag": "v0.138.0",
+    "providerBundleSha256": "b1548e6bd73afc96275b1c2ae67305aa22047a6c18e1a0a69a65d90804f1ed6d"
+  },
+  "files": [
+    {
+      "path": "data/cores/a5200-wasm.data",
+      "sizeBytes": 881560,
+      "sha256": "c82476478d6b70b9da80cccc27ca06a5fd85acf7cdd5643f230cc4d6777990ef",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/a5200-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/beetle_vb-wasm.data",
+      "sizeBytes": 858313,
+      "sha256": "3db727a78b6a6551a4024c273069eb39c8e8f33aa78ef16a073ed7460f6ce692",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/beetle_vb-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/cores.json",
+      "sizeBytes": 21091,
+      "sha256": "ac78770a8f1db3f9bd0c2ace86b3cf6c32e5f56ee670fda47ce22091aae9ec64",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/cores.json"
+      }
+    },
+    {
+      "path": "data/cores/desmume-wasm.data",
+      "sizeBytes": 1172604,
+      "sha256": "a9fddaa4bd742e558dfe5095fa4eaf074493b591a7bc18c5f7c65d64b9fa7572",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/desmume-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/desmume2015-wasm.data",
+      "sizeBytes": 1043573,
+      "sha256": "6f45da7f37007c0a69b7d91490b43e8294d4d642d1cc4ac999b341416f1ce13f",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/desmume2015-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/fbalpha2012_cps1-wasm.data",
+      "sizeBytes": 1031240,
+      "sha256": "15b47667eb3c3746649c79e997b9f8c463f83bed9f61f51322cbe4db3d6e078e",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/fbalpha2012_cps1-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/fceumm-wasm.data",
+      "sizeBytes": 1054015,
+      "sha256": "8c449fd5c36646fb0769423ed6ffa9efbdfc21fbfdc9bac7952b559d34d5b493",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/fceumm-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/freeintv-wasm.data",
+      "sizeBytes": 1139022,
+      "sha256": "e5f84b6a322e5b01b077e6e60895f52555af6ddc5838bfc775f946a0d44a8d6e",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.3.0-pre",
+        "member": "data/cores/freeintv-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/fuse-wasm.data",
+      "sizeBytes": 1218229,
+      "sha256": "791fe40dfba9ac236c5c14d629d555133c5fe3c36d1dbdc2a48ced487da51373",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/fuse-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/gambatte-wasm.data",
+      "sizeBytes": 967156,
+      "sha256": "ad67c7bf57f8f8b62606048e6ea498afac5b5abc76ad8de5f9dfc2a6719374bb",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/gambatte-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/gearcoleco-wasm.data",
+      "sizeBytes": 891907,
+      "sha256": "164e213e4d5f2c14a0f2b55da973ed5a54ef7601cb352e64c9a73ace1a7ba606",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/gearcoleco-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/genesis_plus_gx_wide-wasm.data",
+      "sizeBytes": 1007775,
+      "sha256": "653b59f5b4c3147c6786313ecd60c6657b1bc0d465814919d363728afa93b2e0",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.3.0-pre",
+        "member": "data/cores/genesis_plus_gx_wide-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/handy-wasm.data",
+      "sizeBytes": 862304,
+      "sha256": "ab49f61338fcc3b79a945b02005815066c4d9aadb8de6ab59c408dc158aaeeff",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/handy-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/mednafen_ngp-wasm.data",
+      "sizeBytes": 871904,
+      "sha256": "cdfe377bd380e418507dccda50d8664eecb06ebe1d2e5fbf5f397be859d1c83d",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/mednafen_ngp-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/mednafen_pce-wasm.data",
+      "sizeBytes": 994844,
+      "sha256": "29cebda0c7a93bbcb5e67e97fe28a1886bd030715d5a25224e7d9175d1d985c3",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/mednafen_pce-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/mednafen_pcfx-wasm.data",
+      "sizeBytes": 953008,
+      "sha256": "7a49a92992d463afc1f414dc5f3eff99613ae9340fbf137a10b6df0ac890f29e",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/mednafen_pcfx-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/mednafen_psx_hw-thread-wasm.data",
+      "sizeBytes": 1273844,
+      "sha256": "6e8c9ca50daba3d4c1e1e36f9b9328b8ff52232caf4613cfc6808d755dfcf304",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/mednafen_psx_hw-thread-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/mednafen_wswan-wasm.data",
+      "sizeBytes": 879301,
+      "sha256": "234397276e4a8ff01485e0135ea8e89e78e60fc156120e41bd0a4dd3b4c71626",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/mednafen_wswan-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/melonds-wasm.data",
+      "sizeBytes": 1194723,
+      "sha256": "f3ad9e42bb3ccd5c9bece23445b56e2d10d2cae8cc33a2c0591529d0a83cdfeb",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/melonds-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/mgba-wasm.data",
+      "sizeBytes": 1055616,
+      "sha256": "01fcaf6d4296ef1db6676e0c69400c4474e24572d0b2b99cc097e4ae885e02d7",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/mgba-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/mupen64plus_next-wasm.data",
+      "sizeBytes": 1451795,
+      "sha256": "2da1cbce9fda395e3ae83ca5787353baa159142d45ef3ea90f108b92524f76cc",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/mupen64plus_next-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/nestopia-wasm.data",
+      "sizeBytes": 1219547,
+      "sha256": "051de1b67a5b582b8a1bac6b99471d4f9f883ce3b3603d00330c1a066e546375",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/nestopia-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/opera-wasm.data",
+      "sizeBytes": 854147,
+      "sha256": "3e737f4f739814c12c017a5f26cb1e43bdfe3ac6f2d3bf6e8972633df49e33d4",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/opera-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/pcsx_rearmed-wasm.data",
+      "sizeBytes": 1039627,
+      "sha256": "fe5515f6c29f093f0e8c01824b213804f1f76eb9cb4c97c72fe2cc17606bfbc2",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/pcsx_rearmed-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/picodrive-wasm.data",
+      "sizeBytes": 1034483,
+      "sha256": "bb5d50b8b88111b583977d2f7a16d01a822b3deda9205048d99ecaad2c56d861",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/picodrive-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/ppsspp-assets.zip",
+      "sizeBytes": 11851529,
+      "sha256": "360f2a62b4bbb3e1e29f7afbce4d635ad1f225b821b011792dcde32af410d393",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.3.0-pre",
+        "member": "data/cores/ppsspp-assets.zip"
+      }
+    },
+    {
+      "path": "data/cores/ppsspp-thread-wasm.data",
+      "sizeBytes": 4548468,
+      "sha256": "b75f51aa9c66bfb20c3b056b0dc5f9246516648786d0f0e73d636f224ff9080f",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.3.0-pre",
+        "member": "data/cores/ppsspp-thread-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/prboom-wasm.data",
+      "sizeBytes": 1091036,
+      "sha256": "830686c3b5176de25de45846f8cad9153803478718e6a487dda938437ecd0c0e",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/prboom-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/prosystem-wasm.data",
+      "sizeBytes": 852864,
+      "sha256": "d3483e1c155c8d26e6b7b299c8ecc58c5abcfa0c5af5f03b75a55d219e71c3c8",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/prosystem-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/reports/a5200.json",
+      "sizeBytes": 119,
+      "sha256": "956ea9075dd5c54c9bb1d0d819df0a7b867df05d7727a808e66fb5411374aab1",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/a5200.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/beetle_vb.json",
+      "sizeBytes": 123,
+      "sha256": "7e7255fc5e211029d533ccec19458fd8a123a7a87319a2ae4d5c554622e50515",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/beetle_vb.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/desmume.json",
+      "sizeBytes": 167,
+      "sha256": "d658e595994c6bf66acf3955d31eefe41e1418d58569c702fac80535262f02c2",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/desmume.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/desmume2015.json",
+      "sizeBytes": 171,
+      "sha256": "5c4b73d00e8b0962fedf29c5cfa85420e51de42ebd01e0b75d31774a98dfafaa",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/desmume2015.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/fbalpha2012_cps1.json",
+      "sizeBytes": 130,
+      "sha256": "8b7ed7aef4912969ac80ae73962c8a7fd3503c4bfcce33117087a6ebabf25162",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/fbalpha2012_cps1.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/fceumm.json",
+      "sizeBytes": 120,
+      "sha256": "13dbbfba0ea1bea087c97c38f47dd49c3fb8f16c3f5ed5678dd75d352b737132",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/fceumm.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/freeintv.json",
+      "sizeBytes": 122,
+      "sha256": "9a5045b039305fbc0ed13a679cb6534980f2b2b4e1cb321ba9d109c5cc0c9062",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.3.0-pre",
+        "member": "data/cores/reports/freeintv.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/fuse.json",
+      "sizeBytes": 118,
+      "sha256": "591613a30354084741d6b231e31f2e714337a7afe3a720abdd7891df7e92a15e",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/fuse.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/gambatte.json",
+      "sizeBytes": 122,
+      "sha256": "a240a47bd6b2a38a6c46ee63c80bdcd24befbd50474453df4898d49282bd5f57",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/gambatte.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/gearcoleco.json",
+      "sizeBytes": 124,
+      "sha256": "6046e0af623369cac4924f521ff74c91c2644fedf4a677f48c9074ea7028e046",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/gearcoleco.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/genesis_plus_gx_wide.json",
+      "sizeBytes": 134,
+      "sha256": "d575fa5ea067fb55bbe9d8b7bb92328678ec544d367866be183e7b8c959ff184",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.3.0-pre",
+        "member": "data/cores/reports/genesis_plus_gx_wide.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/handy.json",
+      "sizeBytes": 119,
+      "sha256": "995faa51abe88c8d68c1cbf044f2af63f7a0aca315c7c546d65cb63c57c8e60a",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/handy.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/mednafen_ngp.json",
+      "sizeBytes": 126,
+      "sha256": "c47ef44f074a6b67f9f328e8c39bb846fce0ceb0ead1053f59c44360fd722162",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/mednafen_ngp.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/mednafen_pce.json",
+      "sizeBytes": 223,
+      "sha256": "3c82092f1433cc2cf0d9265e137f44c5a80f5a7dfbfcb712ef659797299a67ca",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/mednafen_pce.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/mednafen_pcfx.json",
+      "sizeBytes": 127,
+      "sha256": "43404cd63ee017b7a459b1b495af156a6688db74d2285709652c4c8cbdc326d0",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/mednafen_pcfx.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/mednafen_psx_hw.json",
+      "sizeBytes": 152,
+      "sha256": "43c384629791f6cbc9c7179fc4ba7fc8de1f944c2d466846a38fbe94aa5d53f5",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/mednafen_psx_hw.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/mednafen_wswan.json",
+      "sizeBytes": 128,
+      "sha256": "47abb197c89d5af5a1cbbf998e902db3f71f065303f7a2af29f78a9af4695b45",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/mednafen_wswan.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/melonds.json",
+      "sizeBytes": 167,
+      "sha256": "568f4ca9e4fb6ca8220d48047ae5ee3a7a1452c820b6718ef8b3888efed05a6a",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/melonds.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/mgba.json",
+      "sizeBytes": 118,
+      "sha256": "08219f6c855a9d996f04ed21169bb0c5ac64d469a8a536468b9876205b5c268d",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/mgba.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/mupen64plus_next.json",
+      "sizeBytes": 153,
+      "sha256": "270105553cec57fd1058c50e0541b8b89dbd30b2323fd70682036f6919b805cc",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/mupen64plus_next.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/nestopia.json",
+      "sizeBytes": 122,
+      "sha256": "b85bf8f126f0f0a08ee4fac3e0d358c32da5a5db918b4bee4bd610dd445dc5ef",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/nestopia.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/opera.json",
+      "sizeBytes": 119,
+      "sha256": "0245b492b516ef4b1c0490e3f05dbeb1d74074ea767cd54fc34747e31b2a0203",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/opera.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/pcsx_rearmed.json",
+      "sizeBytes": 149,
+      "sha256": "93b99266955ab16e9aa0faa0d6338f4a29b50c197764dd48be945573a5b449c1",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/pcsx_rearmed.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/picodrive.json",
+      "sizeBytes": 123,
+      "sha256": "2b09f29e095a003c15abf8e5bdfb0eaca96d6c6121183b3bd92ed85e860918d3",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/picodrive.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/ppsspp.json",
+      "sizeBytes": 167,
+      "sha256": "5fb06b2ebe0ea33818d1af9b713e60a93b6b8c83eae266316dfc2d6aa5cffca1",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.3.0-pre",
+        "member": "data/cores/reports/ppsspp.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/prboom.json",
+      "sizeBytes": 120,
+      "sha256": "b75adde5e87f231de9d4c5fc2cc03ed99dad3701e635c9c965934a6cf42fe9b2",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/prboom.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/prosystem.json",
+      "sizeBytes": 123,
+      "sha256": "e76f6a0fa395b175f6ddde0b574a3cb358dca0c359c6fd37e68b85a549ba21ee",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/prosystem.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/smsplus.json",
+      "sizeBytes": 121,
+      "sha256": "1a3fc4e4ead90eb7f394b2498e63833ee5c35b7c8fa8e45445057b8bd9b81590",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/smsplus.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/snes9x.json",
+      "sizeBytes": 120,
+      "sha256": "dc7ac963eb7935a7ac78956235ac0b8912ec785c57026336825aa2ed8031b3ad",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/snes9x.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/stella2014.json",
+      "sizeBytes": 124,
+      "sha256": "c9920b95db48f678294daa72a289c19846e74ba69ca6d6094a76fb9f560fb39a",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/stella2014.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/vice_x128.json",
+      "sizeBytes": 146,
+      "sha256": "bf4d43822a61a423e00e0d2bffd063ca139a77e78b66507aeb90343fcc221af3",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/vice_x128.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/vice_x64.json",
+      "sizeBytes": 145,
+      "sha256": "643787490d9f261abe7a329d6d2daac8b2cdf469f037adcdac0fa8262fb37d50",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/vice_x64.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/vice_x64sc.json",
+      "sizeBytes": 147,
+      "sha256": "5c50bc4ff5546a2c6fc4bb7949efd200ea0ac6b4723713e742fb659228e9a3aa",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/vice_x64sc.json"
+      }
+    },
+    {
+      "path": "data/cores/reports/yabause.json",
+      "sizeBytes": 121,
+      "sha256": "8d32a3a96f0bcb1c6a1e82cfb48fabf11e3d817f9c4a6628a800fe1b0e31844e",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/reports/yabause.json"
+      }
+    },
+    {
+      "path": "data/cores/smsplus-wasm.data",
+      "sizeBytes": 855876,
+      "sha256": "0f197c5e0000f17b2d072122a72b3f8fc1693514c4014fcd9694eec78584aa08",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/smsplus-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/snes9x-wasm.data",
+      "sizeBytes": 1093765,
+      "sha256": "eaa0bcfce67673809886e50387a80a616b719502175db64c090d04c9d75958ee",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/snes9x-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/stella2014-wasm.data",
+      "sizeBytes": 1051659,
+      "sha256": "6c96c6b1746f3f05ca599066abe131a36c77ca61fc20a9e2a7560540457c487d",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/stella2014-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/vice_x128-wasm.data",
+      "sizeBytes": 1595414,
+      "sha256": "dbac85e530b006c2d17e200c445de582c7ea272bacf333e4b4f8c1e391ed8506",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/vice_x128-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/vice_x64-wasm.data",
+      "sizeBytes": 1528680,
+      "sha256": "ccc5a868163b67e21f6f4c4cc994a6290cf44ab079eaf28e3a992defa2bd66f0",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/vice_x64-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/vice_x64sc-wasm.data",
+      "sizeBytes": 1523457,
+      "sha256": "77f58884c81b58721cbc4754ffc5574838219258e9390630c352a494a3f335ab",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/vice_x64sc-wasm.data"
+      }
+    },
+    {
+      "path": "data/cores/yabause-wasm.data",
+      "sizeBytes": 991166,
+      "sha256": "ab253ac263bd98e3124e2ca45ff581e97673426ed06ecec0025333060cd8127c",
+      "origin": {
+        "repository": "https://github.com/EmulatorJS/EmulatorJS",
+        "tag": "v4.2.3",
+        "member": "data/cores/yabause-wasm.data"
+      }
+    }
+  ],
+  "archive": {
+    "url": "https://github.com/retrom-project/EmulatorJS/releases/download/retrom-core-4.2.3-r1/core-imports.7z",
+    "sha256": "77bad5ed34e071201971b7049b67184a85d7c8e92f020b8a6bacaf94a965f6fd",
+    "sizeBytes": 51915229
+  }
+}
