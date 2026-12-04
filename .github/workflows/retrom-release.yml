@@ -1,0 +1,45 @@
+name: Release selected Retrom components
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing immutable annotated tag (retrom-core-4.2.3-rN)
+        required: true
+        type: string
+      components:
+        description: Comma-separated frontend, shared-metadata or core IDs; all only for initial import
+        required: true
+        default: frontend
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: retrom-components-${{ inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.repository == 'retrom-project/EmulatorJS'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/cache@v4
+        if: inputs.components != 'frontend'
+        with:
+          path: .cache/core-imports.7z
+          key: retrom-core-seed-${{ hashFiles('retrom-imports.json') }}
+      - run: npm ci
+      - run: npm test
+      - run: npm run release:build
+        env:
+          RETROM_RELEASE_TAG: ${{ inputs.tag }}
+          RETROM_RELEASE_COMPONENTS: ${{ inputs.components }}
+      - run: node scripts/retrom-release.mjs publish
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -20,5 +20,14 @@
   ],
   "bootstrapAssets": [
     "core-imports.7z"
-  ]
+  ],
+  "componentRelease": {
+    "frontend": "retrom-frontend-release.json",
+    "sharedMetadata": "retrom-shared-metadata-release.json",
+    "coreIndexPattern": "retrom-core-<core>-release.json",
+    "coreArchivePattern": "emulatorjs-core-<core>.7z",
+    "selectionCommand": "npm run cores:build -- --core <core>",
+    "historicalImportManifest": "retrom-imports.json",
+    "bootstrapIsPublishedByDefault": false
+  }
 }

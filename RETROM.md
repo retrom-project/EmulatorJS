@@ -1,26 +1,26 @@
-# Retrom 的 EmulatorJS 前端分支
+# Retrom 的 EmulatorJS 4.2.3 分支
 
 维护分支为 `retrom/4.2.3`，基线是上游 `v4.2.3`
 （`e150dc0491ae747028919fb82d6598954976ede6`）。`main` 保持上游镜像。
-功能分支从维护分支创建，前端源码和打包逻辑都在本仓库维护。
+本仓库维护浏览器前端和历史核心产物的独立分发；核心源码仍由各核心仓库维护。
 
 ## 迁移范围
 
-Retrom 原来通过 4.3.0-pre 前端使用的六个核心是 bsnes、
-genesis_plus_gx_wide、freeintv、azahar、dosbox_pure 和 supermodel。
-本分支补齐这些核心的系统注册、线程/WebGL2 要求、状态导出接口、控制器端口设置、
-完整归档模式和启动等待。
-Mega Drive Wide 的卡带沿用原始 ROM 文件，不生成 CD cue。
-运行时仍分别从已有核心 fork 获取 bsnes、Azahar、DOSBox Pure 和 Supermodel 的
-固定产物。本仓库不重新编译这些核心。
+Retrom 原来通过 4.3.0-pre 使用的六个核心是 bsnes、genesis_plus_gx_wide、
+freeintv、azahar、dosbox_pure 和 supermodel。本分支已补齐它们的系统注册、
+线程/WebGL2 要求、状态导出接口、控制器端口、完整归档模式和启动等待。
+Mega Drive Wide 卡带沿用原始 ROM，不生成 CD cue。
 
-`retrom-imports.json` 冻结其余发行包成员，包括 freeintv 和 Mega Drive Wide
-已经使用的二进制及 EJS PPSSPP 文件。EJS PPSSPP 继续保留在 Provider 中；
-Retrom 的 PSP 产品绑定仍使用独立的 PPSSPP。
-清单记录迁移时已发布 Provider 的身份、每个文件的大小、SHA-256 和上游来源。
-`origin` 仅用于追溯，不参与下载。此次迁移不改变核心二进制或存档格式。
+bsnes、Azahar、DOSBox Pure 和 Supermodel 继续从已有核心 fork 的固定发布获取。
+`retrom-imports.json` 冻结其余 34 个历史核心的 data/report、PPSSPP 资源和共享
+cores.json，包括已使用的 freeintv、Mega Drive Wide 及 EJS PPSSPP。
+Retrom 的 PSP 产品绑定仍使用独立 PPSSPP。
 
-## 构建
+导入清单记录已发布 Provider 的身份、各文件的大小、SHA-256 和原始来源。
+`origin` 只用于追溯，打包时不访问它。历史 `.data` 原样保留，拆包不改变
+核心二进制或存档格式，也不重新下载 `4.2.3.7z`、`4.3.0-pre.7z`。
+
+## 前端与核心分别构建
 
 需要 Node 24 与 `7z`：
 
@@ -30,40 +30,86 @@ npm test
 npm run build
 ```
 
-构建只读取源码、锁定的 npm 依赖和本 fork 的固定 `core-imports.7z`，不下载上游
-`4.2.3.7z`、`4.3.0-pre.7z`，也不安装浮动的 `@emulatorjs/cores`。
-导入包与每个成员都必须通过清单中的大小和摘要校验。输出为
-`dist/emulatorjs.7z` 与 `dist/retrom-frontend-release.json`。
+默认构建只读取前端源码和锁定的 npm 依赖，不读取核心导入清单、下载种子或安装
+`@emulatorjs/cores`。输出 `dist/emulatorjs.7z` 和
+`dist/retrom-frontend-release.json`。前端归档含 loader、JavaScript/CSS、
+解压组件、本地化资源和前端 LICENSE，没有 `.data`、report 或 PSP 核心资源。
 
-首次创建导入种子时，从 `retrom-imports.json.sourceProvider` 指定的已验证
-Provider 按 `origin.tag` 对应的旧目录提取清单成员至 `data/cores/`；逐文件校验
-后使用下列选项打包。该操作仅用于首次迁移，不属于常规构建。
+历史产物只在显式核心构建时读取：
 
 ```bash
-7z a -t7z -mx=1 -mmt=1 -mtm=off -mtc=off -mta=off /absolute/output/core-imports.7z .
+# 单个历史核心；不会额外构建前端、共享元数据或其他核心。
+npm run cores:build -- --core freeintv
+
+# 可重复指定；共享 cores.json 由独立组件管理。
+npm run cores:build -- --core genesis_plus_gx_wide --core shared-metadata
+
+# 首次迁移全部历史文件时显式选择。
+npm run cores:build -- --all
 ```
 
-候选验证可显式使用同一清单验证过的本地导入目录：
+每核输出 `emulatorjs-core-<core>.7z` 和 `retrom-core-<core>-release.json`。
+归档包含该核的 data、report 和专属资源；`ppsspp-assets.zip` 仅随 ppsspp。
+共享组件输出 `emulatorjs-shared-metadata.7z` 和
+`retrom-shared-metadata-release.json`，包含 cores.json 及导入来源记录。
+
+所有组件索引形状相同：
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "emulatorjs-core-freeintv",
+  "archive": {"name": "emulatorjs-core-freeintv.7z", "format": "7z", "sizeBytes": 123, "sha256": "..."},
+  "files": [{"path": "data/cores/freeintv-wasm.data", "sizeBytes": 123, "sha256": "..."}],
+  "provenance": {"kind": "historical-import", "sourceCommit": null}
+}
+```
+
+`files` 列出归档全部成员的原始路径、大小和摘要。runtime 为该索引绑定固定
+repository/tag/commit，并映射到 Provider 的最终安装路径。索引不猜测未来 tag
+或把打包脚本当前 HEAD 当作历史核心源码提交。
+
+每核 `licenses/cores/<core>/` 保留嵌套 `.data` 中的 core.json、build.json，
+以及存在时的 license.txt，另附 PROVENANCE.json。26 个历史核心有嵌套许可，
+desmume、desmume2015、fbalpha2012_cps1、handy、opera、smsplus、stella2014、
+yabause 的历史包没有许可文件。索引显式记录这些缺失；历史包未记录核心源码
+commit，因此 sourceCommit 为 null，保留核心仓库和构建仓库来源。
+这次拆分不补造历史源码归档或许可证据。
+
+## 首次迁移的种子
+
+核心构建可显式使用本地已验证的导入目录：
 
 ```bash
-RETROM_EMULATORJS_IMPORT_ROOT=/absolute/verified/import-root npm run build
+RETROM_EMULATORJS_IMPORT_ROOT=/absolute/verified/import-root npm run cores:build -- --core freeintv
 ```
 
-首次发行必须在同一个不可移动的 fork tag 上同时提供清单固定的导入种子和
-构建产物；先完成本地候选验收，再发布。后续前端发行继续引用该种子的固定
-URL 与摘要，无需重复发布导入种子。只有实际替换导入成员时才更新其清单。
+只校验所选组件的输入；本地目录不需要包含其他核心。没有该环境变量时，
+核心构建才读取 `.cache/core-imports.7z`，缓存缺失才下载清单固定的种子 URL。
+种子必须同时通过整个归档及所用成员的大小、摘要校验。
 
-## 与 retrom-runtime 配对
+首次迁移从 `sourceProvider` 指定的已发布 Provider 提取历史成员，以清单摘要
+核验后生成种子。种子只是迁移输入，不随后续前端或核心发行重复上传。
+初次候选尚未发布种子时，使用本地验证目录构建、验证独立组件；不得把计划中的
+种子 URL 当作已经存在的正式资产。种子本身若需提供给 CI，必须另行完成这一次
+初始化；普通组件发布工作流不会上传它。
 
-fork tag 使用 `retrom-core-4.2.3-rN`，候选可使用 `-rc.N` 后缀。
-retrom-runtime 的 `src/providers/emulatorjs/source-catalog.ts` 固定 repository、
-tag、commit、资产名、大小、SHA-256 和 adapter ABI。候选包先在命名 PFB 中验收，
-随后才更新正式发布引用。
+## 只发布变更的组件
 
-这一阶段仍输出包含前端和未单独维护核心的完整 EmulatorJS 包；runtime 仍按
-现有 Provider Bundle 与 chunk 发布、下载，不引入新的部署清单或下载服务。
-修改已有独立 fork 的核心时，只更新对应 fork 的固定产物引用。
+`.github/workflows/retrom-release.yml` 由人工触发，输入已存在的不可移动 annotated
+tag（`retrom-core-4.2.3-rN`，候选可加 `-rc.N`）及逗号分隔的组件选择。
+选择 `frontend` 只发布前端；选择 `freeintv` 只发布该核；`shared-metadata`
+单独更新共享元数据。`all` 只用于首次导入。
 
-验收需要真实 Retrom Review Preview 和 Product Launch，六个核心均进入实际游戏，
-验证标准手柄方向、开始/确认和主要动作，以及旧存档在新 Launch 恢复后继续输入。
-另外使用空目录验证打包和首次 Provider 安装的请求中不存在旧 pre 发行包。
+工作流先验证 tag/HEAD/干净工作树，执行测试并生成精确发布计划，再校验归档、
+索引和上传文件的摘要。发布前再次核对远端 tag。只上传所选归档、对应索引和
+LICENSE，不使用通配符、不上传种子、其他核心或旧 dist 文件，也不覆盖已有 Release。
+
+前端修改只需一个新前端 tag。修改核心源码时，在该核心的维护 fork 构建并发布
+新产物，然后让 runtime 仅更新该组件引用；无需为所有核心创建各自的新 fork，
+也无需把所有核心按新 tag 发一遍。历史导入只是固定字节的分发基线，不是源码
+构建系统；新源码不能通过修改本清单来代替正常的核心构建。
+
+runtime 的安装清单始终保留完整依赖快照，未变组件继续引用旧 tag 和摘要。
+这与发布时只上传变更组件相互独立。Retrom 安装器与 PFB 下载方式的切换由后续
+消费者改造处理。

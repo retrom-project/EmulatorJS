@@ -15,7 +15,9 @@
     },
     "scripts": {
         "test": "node --test tests/*.test.mjs",
-        "build": "node scripts/retrom-package.mjs",
+        "build": "node scripts/retrom-package.mjs frontend",
+        "cores:build": "node scripts/retrom-package.mjs cores",
+        "release:build": "node scripts/retrom-release.mjs build",
         "start": "http-server"
     },
     "dependencies": {
