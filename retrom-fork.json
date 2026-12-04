@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "forkRepository": "https://github.com/retrom-project/EmulatorJS",
+  "defaultBranch": "retrom/4.2.3",
+  "upstreamMirrorBranch": "main",
+  "upstreams": [
+    {
+      "role": "emulatorjs-frontend",
+      "repository": "https://github.com/EmulatorJS/EmulatorJS",
+      "refType": "TAG",
+      "ref": "v4.2.3",
+      "commit": "e150dc0491ae747028919fb82d6598954976ede6"
+    }
+  ],
+  "adapterAbi": "emulatorjs-state-v1",
+  "releaseAssets": [
+    "emulatorjs.7z",
+    "retrom-frontend-release.json",
+    "LICENSE"
+  ],
+  "bootstrapAssets": [
+    "core-imports.7z"
+  ],
+  "componentRelease": {
+    "frontend": "retrom-frontend-release.json",
+    "sharedMetadata": "retrom-shared-metadata-release.json",
+    "coreIndexPattern": "retrom-core-<core>-release.json",
+    "coreArchivePattern": "emulatorjs-core-<core>.7z",
+    "selectionCommand": "npm run cores:build -- --core <core>",
+    "historicalImportManifest": "retrom-imports.json",
+    "bootstrapIsPublishedByDefault": false
+  }
+}

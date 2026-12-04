@@ -9,7 +9,7 @@ class EmulatorJS {
             "gb": ["gambatte"],
             "coleco": ["gearcoleco"],
             "segaMS": ["smsplus", "genesis_plus_gx", "picodrive"],
-            "segaMD": ["genesis_plus_gx", "picodrive"],
+            "segaMD": ["genesis_plus_gx", "genesis_plus_gx_wide", "picodrive"],
             "segaGG": ["genesis_plus_gx"],
             "segaCD": ["genesis_plus_gx", "picodrive"],
             "sega32x": ["picodrive"],
@@ -26,7 +26,7 @@ class EmulatorJS {
             "3do": ["opera"],
             "psp": ["ppsspp"],
             "atari7800": ["prosystem"],
-            "snes": ["snes9x"],
+            "snes": ["snes9x", "bsnes"],
             "atari2600": ["stella2014"],
             "jaguar": ["virtualjaguar"],
             "segaSaturn": ["yabause"],
@@ -36,7 +36,10 @@ class EmulatorJS {
             "pet": ["vice_xpet"],
             "plus4": ["vice_xplus4"],
             "vic20": ["vice_xvic"],
-            "dos": ["dosbox_pure"]
+            "dos": ["dosbox_pure"],
+            "intv": ["freeintv"],
+            "3ds": ["azahar"],
+            "model3": ["supermodel"]
         };
         if (this.isSafari && this.isMobile) {
             rv.n64 = rv.n64.reverse();
@@ -44,11 +47,11 @@ class EmulatorJS {
         return rv;
     }
     requiresThreads(core) {
-        const requiresThreads = ["ppsspp", "dosbox_pure"];
+        const requiresThreads = ["ppsspp", "dosbox_pure", "azahar"];
         return requiresThreads.includes(core);
     }
     requiresWebGL2(core) {
-        const requiresWebGL2 = ["ppsspp"];
+        const requiresWebGL2 = ["ppsspp", "azahar", "supermodel"];
         return requiresWebGL2.includes(core);
     }
     getCore(generic) {
@@ -202,9 +205,9 @@ class EmulatorJS {
     constructor(element, config) {
         this.ejs_version = "4.2.3";
         this.extensions = [];
+        this.downloadType = {rom: {dontExtractIfCore: []}};
         this.initControlVars();
         this.debug = (window.EJS_DEBUG_XX === true);
-        if (this.debug || (window.location && ["localhost", "127.0.0.1"].includes(location.hostname))) this.checkForUpdates();
         this.netplayEnabled = (window.EJS_DEBUG_XX === true) && (window.EJS_EXPERIMENTAL_NETPLAY === true);
         this.config = config;
         this.config.buttonOpts = this.buildButtonOptions(this.config.buttonOpts);
@@ -504,7 +507,10 @@ class EmulatorJS {
         }, fileCbFunc);
     }
     checkCoreCompatibility(version) {
-        if (this.versionAsInt(version.minimumEJSVersion) > this.versionAsInt(this.ejs_version)) {
+        // These core interfaces are explicitly ported to the Retrom 4.2.3 frontend.
+        const migrated = ["bsnes", "genesis_plus_gx_wide", "freeintv", "azahar", "dosbox_pure", "supermodel", "ppsspp"];
+        const ported = migrated.includes(this.getCore()) && ["4.3.0", "4.3.0-pre"].includes(version.minimumEJSVersion);
+        if (!ported && this.versionAsInt(version.minimumEJSVersion) > this.versionAsInt(this.ejs_version)) {
             this.startGameError(this.localization("Outdated EmulatorJS version"));
             throw new Error("Core requires minimum EmulatorJS version of " + version.minimumEJSVersion);
         }
@@ -785,7 +791,7 @@ class EmulatorJS {
             this.textElem.innerText = this.localization("Download Game Data");
 
             const gotGameData = (data) => {
-                if (["arcade", "mame"].includes(this.getCore(true))) {
+                if (["arcade", "mame"].includes(this.getCore(true)) || this.downloadType?.rom?.dontExtractIfCore?.includes(this.getCore())) {
                     this.fileName = this.getBaseFileName(true);
                     this.gameManager.FS.writeFile(this.fileName, new Uint8Array(data));
                     resolve();
@@ -795,7 +801,7 @@ class EmulatorJS {
                 const altName = this.getBaseFileName(true);
 
                 let disableCue = false;
-                if (["pcsx_rearmed", "genesis_plus_gx", "picodrive", "mednafen_pce", "smsplus", "vice_x64", "vice_x64sc", "vice_x128", "vice_xvic", "vice_xplus4", "vice_xpet", "puae"].includes(this.getCore()) && this.config.disableCue === undefined) {
+                if (["pcsx_rearmed", "genesis_plus_gx", "genesis_plus_gx_wide", "picodrive", "mednafen_pce", "smsplus", "vice_x64", "vice_x64sc", "vice_x128", "vice_xvic", "vice_xplus4", "vice_xpet", "puae"].includes(this.getCore()) && this.config.disableCue === undefined) {
                     disableCue = true;
                 } else {
                     disableCue = this.config.disableCue;
@@ -978,13 +984,20 @@ class EmulatorJS {
             this.startGameError(this.localization("Failed to start game"));
         });
     }
-    startGame() {
+    async startGame() {
         try {
             const args = [];
             if (this.debug) args.push("-v");
             args.push("/" + this.fileName);
             if (this.debug) console.log(args);
-            this.Module.callMain(args);
+            const contentIOAsyncify = this.Module.retromContentIOAsyncify?.();
+            if (contentIOAsyncify) this.Module.retromContentIOStartupPending = true;
+            try {
+                this.Module.callMain(args);
+                if (contentIOAsyncify?.currData) await contentIOAsyncify.whenDone();
+            } finally {
+                this.Module.retromContentIOStartupPending = false;
+            }
             if (typeof this.config.softLoad === "number" && this.config.softLoad > 0) {
                 this.resetTimeout = setTimeout(() => {
                     this.gameManager.restart();
@@ -4329,6 +4342,27 @@ class EmulatorJS {
             this.gameManager.setAltKeyEnabled(value === "enabled");
         } else if (option === "lockMouse") {
             this.enableMouseLock = (value === "enabled");
+        } else if (option.startsWith("controller-port-device-p")) {
+            const port = parseInt(option.replace("controller-port-device-p", "")) - 1;
+            const deviceId = parseInt(value);
+            this.gameManager.setControllerPortDevice(port, deviceId);
+            /* RETRO_DEVICE_LIGHTGUN = 4; subclass mask = 0xFF */
+            const isLightgun = (deviceId & 0xFF) === 4;
+            if (isLightgun) {
+                this.lightgunActive = true;
+            } else {
+                /* Re-check all ports */
+                this.lightgunActive = false;
+                for (const k in this.allSettings) {
+                    if (k.startsWith("controller-port-device-p")) {
+                        const v = parseInt(this.allSettings[k]);
+                        if ((v & 0xFF) === 4) this.lightgunActive = true;
+                    }
+                }
+            }
+            if (this.canvas) {
+                this.canvas.style.cursor = this.lightgunActive ? "none" : "";
+            }
         }
     }
     menuOptionChanged(option, value) {
@@ -4996,6 +5030,39 @@ class EmulatorJS {
         }, (this.enableMouseLock === true ? "enabled" : "disabled"), inputOptions, true);
 
         checkForEmptyMenu(inputOptions);
+
+        let controllerPortInfo;
+        try {
+            controllerPortInfo = this.gameManager.getControllerPortInfo();
+        } catch(e) {
+            if (this.debug) console.warn("getControllerPortInfo not available:", e);
+        }
+        if (controllerPortInfo) {
+            // Parse the port info: each line is "port:deviceId:description"
+            const ports = {};
+            controllerPortInfo.split("\n").forEach(line => {
+                if (!line.trim()) return;
+                const parts = line.split(":");
+                if (parts.length < 3) return;
+                const port = parseInt(parts[0]);
+                const deviceId = parts[1];
+                const desc = parts.slice(2).join(":");
+                if (!ports[port]) ports[port] = {};
+                ports[port][deviceId] = this.localization(desc);
+            });
+            const portKeys = Object.keys(ports);
+            if (portKeys.length > 0) {
+                const controllerDeviceOpts = createSettingParent(true, "Controller Port Devices", home);
+                for (const port of portKeys) {
+                    const portNum = parseInt(port) + 1;
+                    if (Object.keys(ports[port]).length <= 1) continue;
+                    addToMenu(this.localization("Port") + " " + portNum,
+                        "controller-port-device-p" + portNum,
+                        ports[port], "1", controllerDeviceOpts, true);
+                }
+                checkForEmptyMenu(controllerDeviceOpts);
+            }
+        }
 
         if (this.saveInBrowserSupported()) {
             const saveStateOpts = createSettingParent(true, "Save States", home);

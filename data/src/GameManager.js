@@ -5,7 +5,7 @@ class EJS_GameManager {
         this.FS = this.Module.FS;
         this.functions = {
             restart: this.Module.cwrap("system_restart", "", []),
-            saveStateInfo: this.Module.cwrap("save_state_info", "string", []),
+            saveStateInfo: typeof this.Module.EmulatorJSGetState === "function" ? null : this.Module.cwrap("save_state_info", "string", []),
             loadState: this.Module.cwrap("load_state", "number", ["string", "number"]),
             screenshot: this.Module.cwrap("cmd_take_screenshot", "", []),
             simulateInput: this.Module.cwrap("simulate_input", "null", ["number", "number", "number"]),
@@ -32,7 +32,11 @@ class EJS_GameManager {
             setVSync: this.Module.cwrap("set_vsync", "null", ["number"]),
             setVideoRoation: this.Module.cwrap("set_video_rotation", "null", ["number"]),
             getVideoDimensions: this.Module.cwrap("get_video_dimensions", "number", ["string"]),
-            setKeyboardEnabled: this.Module.cwrap("ejs_set_keyboard_enabled", "null", ["number"])
+            setKeyboardEnabled: this.Module.cwrap("ejs_set_keyboard_enabled", "null", ["number"]),
+            setControllerPortDevice: typeof this.Module._ejs_set_controller_port_device === "function"
+                ? this.Module.cwrap("ejs_set_controller_port_device", "null", ["number", "number"]) : null,
+            getControllerPortInfo: typeof this.Module._ejs_get_controller_port_info === "function"
+                ? this.Module.cwrap("ejs_get_controller_port_info", "string", []) : null
         }
 
         this.writeFile("/home/web_user/.config/retroarch/retroarch.cfg", this.getRetroArchCfg());
@@ -185,6 +189,9 @@ class EJS_GameManager {
         this.functions.restart();
     }
     getState() {
+        if (typeof this.Module.EmulatorJSGetState === "function") {
+            return this.Module.EmulatorJSGetState();
+        }
         const state = this.functions.saveStateInfo().split("|");
         if (state[2] !== "1") {
             console.error(state[0]);
@@ -413,6 +420,12 @@ class EJS_GameManager {
     }
     supportsStates() {
         return !!this.functions.supportsStates();
+    }
+    setControllerPortDevice(port, device) {
+        this.functions.setControllerPortDevice?.(port, device);
+    }
+    getControllerPortInfo() {
+        return this.functions.getControllerPortInfo?.() || "";
     }
     getSaveFile(save) {
         if (save !== false) {
